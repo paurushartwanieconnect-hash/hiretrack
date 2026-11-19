@@ -7,41 +7,42 @@ import {
 } from 'lucide-react';
 import { getCandidates } from '../api/candidates';
 import { getInterviews } from '../api/interviews';
+import { useAuth } from '../context/AuthContext';
 import type { Candidate, Interview } from '../types';
 
 const navGroups = [
   {
     label: 'Main',
     items: [
-      { path: '/dashboard',  label: 'Dashboard',   icon: LayoutDashboard },
-      { path: '/analytics',  label: 'Analytics',   icon: BarChart3,  badge: 'NEW' },
+      { path: '/admin/dashboard',  label: 'Dashboard',   icon: LayoutDashboard },
+      { path: '/admin/analytics',  label: 'Analytics',   icon: BarChart3,  badge: 'NEW' },
     ]
   },
   {
     label: 'Candidates',
     items: [
-      { path: '/candidates', label: 'Candidates',  icon: Users },
-      { path: '/kanban',     label: 'Kanban Board', icon: Kanban,     badge: 'NEW' },
+      { path: '/admin/candidates', label: 'Candidates',  icon: Users },
+      { path: '/admin/kanban',     label: 'Kanban Board', icon: Kanban,     badge: 'NEW' },
     ]
   },
   {
     label: 'Interviews',
     items: [
-      { path: '/interviews', label: 'Interviews',  icon: CalendarCheck },
-      { path: '/calendar',   label: 'Calendar',    icon: Calendar,   badge: 'NEW' },
+      { path: '/admin/interviews', label: 'Interviews',  icon: CalendarCheck },
+      { path: '/admin/calendar',   label: 'Calendar',    icon: Calendar,   badge: 'NEW' },
     ]
   },
   {
     label: 'Team',
     items: [
-      { path: '/interviewers', label: 'Interviewers', icon: UserCheck },
-      { path: '/jobs',         label: 'Job Positions', icon: Briefcase },
+      { path: '/admin/interviewers', label: 'Interviewers', icon: UserCheck },
+      { path: '/admin/jobs',         label: 'Job Positions', icon: Briefcase },
     ]
   },
   {
     label: 'Coding',
     items: [
-      { path: '/code-interview', label: 'Code Interview', icon: Code2, badge: 'IDE' },
+      { path: '/admin/code-interview', label: 'Code Interview', icon: Code2, badge: 'IDE' },
     ]
   },
 ];
@@ -51,6 +52,7 @@ type SearchResult = { type: 'candidate' | 'interview'; label: string; sub: strin
 export default function Layout() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { user, signOut } = useAuth();
   const allItems = navGroups.flatMap(g => g.items);
   const current = allItems.find(n => location.pathname.startsWith(n.path));
 
@@ -75,10 +77,10 @@ export default function Layout() {
       const [cands, ivs] = await Promise.all([getCandidates(undefined, q), getInterviews()]);
       const results: SearchResult[] = [
         ...cands.data.slice(0, 4).map((c: Candidate) => ({
-          type: 'candidate' as const, label: c.name, sub: `${c.position} · ${c.status}`, path: '/candidates'
+          type: 'candidate' as const, label: c.name, sub: `${c.position} · ${c.status}`, path: '/admin/candidates'
         })),
         ...ivs.data.filter((iv: Interview) => iv.candidateName.toLowerCase().includes(q.toLowerCase())).slice(0, 3).map((iv: Interview) => ({
-          type: 'interview' as const, label: iv.candidateName, sub: `${iv.type} Interview · ${iv.status}`, path: '/interviews'
+          type: 'interview' as const, label: iv.candidateName, sub: `${iv.type} Interview · ${iv.status}`, path: '/admin/interviews'
         })),
       ];
       setSearchResults(results);
@@ -122,9 +124,9 @@ export default function Layout() {
 
         <div className="sidebar-footer">
           <div className="user-card">
-            <div className="user-avatar">PA</div>
+            <div className="user-avatar">{user?.name?.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase() ?? 'PA'}</div>
             <div className="user-info">
-              <span className="user-name">Paurush Artwani</span>
+              <span className="user-name">{user?.name ?? 'HR Admin'}</span>
               <span className="user-role">HR Admin</span>
             </div>
           </div>
@@ -217,7 +219,14 @@ export default function Layout() {
               )}
             </div>
 
-            <div className="topbar-avatar">PA</div>
+            <div className="topbar-avatar" title={user?.name ?? 'Admin'}>{user?.name?.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase() ?? 'PA'}</div>
+            <button
+              onClick={() => { signOut(); navigate('/'); }}
+              style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 8, border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 12, fontWeight: 600 }}
+              title="Logout"
+            >
+              ⎋ Logout
+            </button>
           </div>
         </header>
 

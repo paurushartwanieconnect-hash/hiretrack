@@ -75,7 +75,7 @@ export default function LoginPage() {
 
       // Route based on role
       const role = res.data.role;
-      if (role === 'Admin') navigate('/dashboard');
+      if (role === 'Admin') navigate('/admin/dashboard');
       else if (role === 'Interviewer') navigate('/portal/interviewer');
       else navigate('/portal/candidate');
     } catch (err: unknown) {
