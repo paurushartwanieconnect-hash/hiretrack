@@ -67,20 +67,36 @@ public class CandidatesController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create(CandidateCreateDto dto)
+    public async Task<IActionResult> Create([FromBody] CandidateCreateDto dto)
     {
+        if (string.IsNullOrWhiteSpace(dto.Name) || string.IsNullOrWhiteSpace(dto.Email))
+            return BadRequest(new { message = "Name and email are required." });
+
         var candidate = new Candidate
         {
-            Name = dto.Name,
-            Email = dto.Email,
-            Phone = dto.Phone,
-            Position = dto.Position,
-            ResumeUrl = dto.ResumeUrl ?? string.Empty
+            Name = dto.Name.Trim(),
+            Email = dto.Email.Trim(),
+            Phone = dto.Phone?.Trim() ?? string.Empty,
+            Position = dto.Position?.Trim() ?? string.Empty,
+            ResumeUrl = dto.ResumeUrl?.Trim() ?? string.Empty,
+            Status = dto.Status ?? "New",
+            AppliedDate = DateTime.UtcNow
         };
 
         _db.Candidates.Add(candidate);
         await _db.SaveChangesAsync();
-        return CreatedAtAction(nameof(GetById), new { id = candidate.Id }, candidate);
+        return CreatedAtAction(nameof(GetById), new { id = candidate.Id }, new CandidateResponseDto
+        {
+            Id = candidate.Id,
+            Name = candidate.Name,
+            Email = candidate.Email,
+            Phone = candidate.Phone,
+            Position = candidate.Position,
+            ResumeUrl = candidate.ResumeUrl,
+            AppliedDate = candidate.AppliedDate,
+            Status = candidate.Status,
+            InterviewCount = 0
+        });
     }
 
     [HttpPut("{id}")]

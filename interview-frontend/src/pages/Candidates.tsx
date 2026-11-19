@@ -38,6 +38,10 @@ export default function Candidates() {
     setLoading(true);
     getCandidates(statusFilter === 'All' ? undefined : statusFilter, search || undefined)
       .then(r => setCandidates(r.data))
+      .catch((err: unknown) => {
+        const msg = (err as Error).message ?? 'Failed to load candidates';
+        toast.error(msg);
+      })
       .finally(() => setLoading(false));
   };
 
@@ -51,20 +55,39 @@ export default function Candidates() {
   };
 
   const handleSave = async () => {
-    if (!form.name || !form.email) { toast.error('Name and email are required'); return; }
+    if (!form.name.trim() || !form.email.trim()) {
+      toast.error('Name and email are required');
+      return;
+    }
     setSaving(true);
     try {
       if (editingId) {
-        await updateCandidate(editingId, form);
+        await updateCandidate(editingId, {
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          position: form.position,
+          status: form.status,
+          resumeUrl: form.resumeUrl,
+        });
         toast.success('Candidate updated!');
       } else {
-        await createCandidate(form);
+        await createCandidate({
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          position: form.position,
+          resumeUrl: form.resumeUrl,
+        });
         toast.success('Candidate added!');
       }
       setShowModal(false);
       load();
-    } catch {
-      toast.error('Something went wrong');
+    } catch (err: unknown) {
+      const msg =
+        (err as { response?: { data?: { message?: string } } })
+          ?.response?.data?.message ?? 'Something went wrong. Is the backend running?';
+      toast.error(msg);
     } finally {
       setSaving(false);
     }
@@ -76,8 +99,8 @@ export default function Candidates() {
       await deleteCandidate(id);
       toast.success('Candidate removed');
       load();
-    } catch {
-      toast.error('Failed to delete');
+    } catch (err: unknown) {
+      toast.error((err as Error).message ?? 'Failed to delete');
     }
   };
 

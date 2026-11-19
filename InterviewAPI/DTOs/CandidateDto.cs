@@ -7,6 +7,7 @@ public class CandidateCreateDto
     public string Phone { get; set; } = string.Empty;
     public string Position { get; set; } = string.Empty;
     public string? ResumeUrl { get; set; }
+    public string? Status { get; set; }   // optional, defaults to "New" in controller
 }
 
 public class CandidateUpdateDto

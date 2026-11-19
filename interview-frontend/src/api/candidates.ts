@@ -11,11 +11,23 @@ export const getCandidates = (status?: string, search?: string) => {
 export const getCandidateById = (id: number) =>
   api.get<Candidate>(`/candidates/${id}`);
 
-export const createCandidate = (data: Omit<Candidate, 'id' | 'appliedDate' | 'status' | 'interviewCount'>) =>
-  api.post<Candidate>('/candidates', data);
+export const createCandidate = (data: {
+  name: string;
+  email: string;
+  phone: string;
+  position: string;
+  resumeUrl?: string;
+  status?: string;
+}) => api.post<Candidate>('/candidates', data);
 
-export const updateCandidate = (id: number, data: Partial<Candidate>) =>
-  api.put(`/candidates/${id}`, data);
+export const updateCandidate = (id: number, data: {
+  name: string;
+  email: string;
+  phone: string;
+  position: string;
+  status: string;
+  resumeUrl?: string;
+}) => api.put(`/candidates/${id}`, data);
 
 export const updateCandidateStatus = (id: number, status: string) =>
   api.patch(`/candidates/${id}/status`, JSON.stringify(status));
