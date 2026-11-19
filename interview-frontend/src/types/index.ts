@@ -80,3 +80,54 @@ export interface RecentActivity {
   color: string;
   time: string;
 }
+
+export interface CodeInterview {
+  id: number;
+  candidateId: number;
+  candidateName: string;
+  title: string;
+  description?: string;
+  language: string;
+  starterCode: string;
+  solutionCode?: string;
+  candidateCode?: string;
+  status: 'Pending' | 'InProgress' | 'Completed';
+  score?: number;
+  notes?: string;
+  createdAt: string;
+  startedAt?: string;
+  completedAt?: string;
+}
+
+export const LANGUAGE_TEMPLATES: Record<string, { label: string; icon: string; starter: string }> = {
+  javascript: {
+    label: 'JavaScript',
+    icon: 'JS',
+    starter: `// JavaScript Solution\nfunction solution() {\n    // Write your code here\n    \n}\n\nconsole.log(solution());`,
+  },
+  typescript: {
+    label: 'TypeScript',
+    icon: 'TS',
+    starter: `// TypeScript Solution\nfunction solution(): void {\n    // Write your code here\n    \n}\n\nconsole.log(solution());`,
+  },
+  python: {
+    label: 'Python',
+    icon: 'PY',
+    starter: `# Python Solution\ndef solution():\n    # Write your code here\n    pass\n\nprint(solution())`,
+  },
+  java: {
+    label: 'Java',
+    icon: 'JV',
+    starter: `// Java Solution\npublic class Solution {\n    public static void main(String[] args) {\n        // Write your code here\n        \n    }\n}`,
+  },
+  csharp: {
+    label: 'C#',
+    icon: 'C#',
+    starter: `// C# Solution\nusing System;\n\nclass Solution {\n    static void Main(string[] args) {\n        // Write your code here\n        \n    }\n}`,
+  },
+  cpp: {
+    label: 'C++',
+    icon: 'C+',
+    starter: `// C++ Solution\n#include <iostream>\nusing namespace std;\n\nint main() {\n    // Write your code here\n    \n    return 0;\n}`,
+  },
+};

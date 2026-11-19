@@ -8,6 +8,7 @@ import {
   Bell,
   Search,
   ChevronRight,
+  Code2,
 } from 'lucide-react';
 
 const navItems = [
@@ -16,6 +17,7 @@ const navItems = [
   { path: '/interviews', label: 'Interviews', icon: CalendarCheck },
   { path: '/interviewers', label: 'Interviewers', icon: UserCheck },
   { path: '/jobs', label: 'Job Positions', icon: Briefcase },
+  { path: '/code-interview', label: 'Code Interview', icon: Code2 },
 ];
 
 export default function Layout() {
@@ -38,13 +40,19 @@ export default function Layout() {
 
         <nav className="sidebar-nav">
           <span className="nav-section-label">Main Menu</span>
-          {navItems.map(({ path, label, icon: Icon }) => (
+          {navItems.slice(0, 5).map(({ path, label, icon: Icon }) => (
             <NavLink key={path} to={path} className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
               <span className="nav-icon"><Icon size={18} /></span>
               <span className="nav-label">{label}</span>
               <ChevronRight size={14} className="nav-arrow" />
             </NavLink>
           ))}
+          <span className="nav-section-label" style={{ marginTop: 8 }}>Coding</span>
+          <NavLink to="/code-interview" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+            <span className="nav-icon"><Code2 size={18} /></span>
+            <span className="nav-label">Code Interview</span>
+            <span style={{ fontSize: 9, fontWeight: 700, padding: '2px 5px', borderRadius: 4, background: 'rgba(139,92,246,0.2)', color: '#8b5cf6', border: '1px solid rgba(139,92,246,0.3)', letterSpacing: 0.5 }}>IDE</span>
+          </NavLink>
         </nav>
 
         <div className="sidebar-footer">

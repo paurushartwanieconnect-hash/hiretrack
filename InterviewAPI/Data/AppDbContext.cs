@@ -11,6 +11,7 @@ public class AppDbContext : DbContext
     public DbSet<Interview> Interviews => Set<Interview>();
     public DbSet<Interviewer> Interviewers => Set<Interviewer>();
     public DbSet<JobPosition> JobPositions => Set<JobPosition>();
+    public DbSet<CodeInterview> CodeInterviews => Set<CodeInterview>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -37,6 +38,34 @@ public class AppDbContext : DbContext
             new Candidate { Id = 3, Name = "Meera Patel", Email = "meera@gmail.com", Phone = "9876543212", Position = "UI/UX Designer", Status = "Hired", AppliedDate = DateTime.UtcNow.AddDays(-20) },
             new Candidate { Id = 4, Name = "Suresh Nair", Email = "suresh@gmail.com", Phone = "9876543213", Position = "Software Engineer", Status = "Rejected", AppliedDate = DateTime.UtcNow.AddDays(-15) },
             new Candidate { Id = 5, Name = "Kavita Joshi", Email = "kavita@gmail.com", Phone = "9876543214", Position = "Software Engineer", Status = "New", AppliedDate = DateTime.UtcNow.AddDays(-2) }
+        );
+
+        // Seed Code Interviews
+        modelBuilder.Entity<CodeInterview>().HasData(
+            new CodeInterview
+            {
+                Id = 1,
+                CandidateId = 1,
+                Title = "Two Sum Problem",
+                Description = "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.",
+                Language = "javascript",
+                StarterCode = "/**\n * @param {number[]} nums\n * @param {number} target\n * @return {number[]}\n */\nfunction twoSum(nums, target) {\n    // Write your solution here\n    \n};\n\n// Test cases\nconsole.log(twoSum([2,7,11,15], 9));  // Expected: [0,1]\nconsole.log(twoSum([3,2,4], 6));       // Expected: [1,2]\nconsole.log(twoSum([3,3], 6));         // Expected: [0,1]",
+                SolutionCode = "function twoSum(nums, target) {\n    const map = new Map();\n    for (let i = 0; i < nums.length; i++) {\n        const complement = target - nums[i];\n        if (map.has(complement)) return [map.get(complement), i];\n        map.set(nums[i], i);\n    }\n};",
+                Status = "Pending",
+                CreatedAt = DateTime.UtcNow.AddDays(-3)
+            },
+            new CodeInterview
+            {
+                Id = 2,
+                CandidateId = 2,
+                Title = "Reverse a String",
+                Description = "Write a function that reverses a string. The input string is given as an array of characters.",
+                Language = "python",
+                StarterCode = "def reverse_string(s):\n    \"\"\"\n    :type s: List[str]\n    :rtype: None Do not return anything, modify s in-place instead.\n    \"\"\"\n    # Write your solution here\n    pass\n\n# Test cases\ns1 = ['h','e','l','l','o']\nreverse_string(s1)\nprint(s1)  # Expected: ['o','l','l','e','h']\n\ns2 = ['H','a','n','n','a','h']\nreverse_string(s2)\nprint(s2)  # Expected: ['h','a','n','n','a','H']",
+                SolutionCode = "def reverse_string(s):\n    left, right = 0, len(s) - 1\n    while left < right:\n        s[left], s[right] = s[right], s[left]\n        left += 1\n        right -= 1",
+                Status = "Pending",
+                CreatedAt = DateTime.UtcNow.AddDays(-1)
+            }
         );
     }
 }
