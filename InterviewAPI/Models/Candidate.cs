@@ -9,6 +9,6 @@ public class Candidate
     public string Position { get; set; } = string.Empty;
     public string ResumeUrl { get; set; } = string.Empty;
     public DateTime AppliedDate { get; set; } = DateTime.UtcNow;
-    public string Status { get; set; } = "New"; // New, Screening, Interview, Offer, Hired, Rejected
+    public string Status { get; set; } = "New";
     public ICollection<Interview> Interviews { get; set; } = new List<Interview>();
 }

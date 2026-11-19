@@ -13,6 +13,7 @@ public class AppDbContext : DbContext
     public DbSet<JobPosition> JobPositions => Set<JobPosition>();
     public DbSet<CodeInterview> CodeInterviews => Set<CodeInterview>();
     public DbSet<CandidateNote> CandidateNotes => Set<CandidateNote>();
+    public DbSet<AppUser> Users => Set<AppUser>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
