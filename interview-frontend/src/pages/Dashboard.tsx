@@ -12,12 +12,12 @@ import type { DashboardStats } from '../types';
 import { format } from 'date-fns';
 
 const STATUS_COLORS: Record<string, string> = {
-  New: '#64748b',
-  Screening: '#06b6d4',
-  Interview: '#3b82f6',
-  Offer: '#f59e0b',
-  Hired: '#10b981',
-  Rejected: '#ef4444',
+  New:       '#7a90b8',
+  Screening: '#22d3ee',
+  Interview: '#4f8ef7',
+  Offer:     '#fbbf24',
+  Hired:     '#10b981',
+  Rejected:  '#f43f5e',
 };
 
 const avatarColors = ['avatar-blue', 'avatar-green', 'avatar-purple', 'avatar-orange', 'avatar-cyan'];
@@ -44,7 +44,7 @@ export default function Dashboard() {
 
   const statCards = [
     { label: 'Total Candidates', value: stats.totalCandidates, icon: Users, color: 'blue', change: '+12% this month' },
-    { label: 'Total Interviews', value: stats.totalInterviews, icon: CalendarCheck, color: 'purple', change: '+8% this month' },
+    { label: 'Total Interviews', value: stats.totalInterviews, icon: CalendarCheck, color: 'indigo', change: '+8% this month' },
     { label: 'Scheduled Today', value: stats.scheduledToday, icon: Clock, color: 'yellow', change: 'Upcoming' },
     { label: 'Hired This Month', value: stats.hiredThisMonth, icon: TrendingUp, color: 'green', change: 'Great progress!' },
     { label: 'Open Positions', value: stats.openPositions, icon: Briefcase, color: 'cyan', change: 'Actively hiring' },
@@ -84,11 +84,9 @@ export default function Dashboard() {
                     <Cell key={entry.name} fill={STATUS_COLORS[entry.name] ?? '#64748b'} />
                   ))}
                 </Pie>
-                <Tooltip
-                  contentStyle={{ background: '#1e293b', border: '1px solid #1e3a5f', borderRadius: 8, color: '#f1f5f9' }}
-                />
+                <Tooltip contentStyle={{ background: '#0d1526', border: '1px solid rgba(99,130,190,0.2)', borderRadius: 10, color: '#f0f4ff', boxShadow: '0 8px 32px rgba(0,0,0,0.5)' }} />
                 <Legend iconType="circle" iconSize={8}
-                  formatter={(val) => <span style={{ color: '#94a3b8', fontSize: 12 }}>{val}</span>}
+                  formatter={(val) => <span style={{ color: '#8fa4c8', fontSize: 12 }}>{val}</span>}
                 />
               </PieChart>
             </ResponsiveContainer>
@@ -105,13 +103,16 @@ export default function Dashboard() {
           <div className="chart-container">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={barData} barSize={28}>
-                <XAxis dataKey="name" tick={{ fill: '#64748b', fontSize: 12 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: '#64748b', fontSize: 12 }} axisLine={false} tickLine={false} />
-                <Tooltip
-                  contentStyle={{ background: '#1e293b', border: '1px solid #1e3a5f', borderRadius: 8, color: '#f1f5f9' }}
-                  cursor={{ fill: 'rgba(59,130,246,0.1)' }}
-                />
-                <Bar dataKey="value" fill="#3b82f6" radius={[6, 6, 0, 0]} />
+                <defs>
+                  <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#4f8ef7" />
+                    <stop offset="100%" stopColor="#6366f1" />
+                  </linearGradient>
+                </defs>
+                <XAxis dataKey="name" tick={{ fill: '#4a5d80', fontSize: 12 }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: '#4a5d80', fontSize: 12 }} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={{ background: '#0d1526', border: '1px solid rgba(99,130,190,0.2)', borderRadius: 10, color: '#f0f4ff', boxShadow: '0 8px 32px rgba(0,0,0,0.5)' }} cursor={{ fill: 'rgba(79,142,247,0.06)' }} />
+                <Bar dataKey="value" fill="url(#barGrad)" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

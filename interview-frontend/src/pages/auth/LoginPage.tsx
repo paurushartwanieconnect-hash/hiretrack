@@ -1,41 +1,47 @@
 import { useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
-import { Eye, EyeOff, ArrowLeft, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, ArrowLeft, Loader2, Sparkles } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { login, registerCandidate } from '../../api/auth';
 import { useAuth } from '../../context/AuthContext';
 
 type PortalType = 'admin' | 'interviewer' | 'candidate';
 
-const PORTAL_CONFIG = {
+const CONFIGS = {
   admin: {
-    title: 'HR Admin Portal',
-    subtitle: 'Manage your entire hiring pipeline',
-    icon: '🏢',
-    color: '#6366f1',
-    gradient: 'linear-gradient(135deg, #3b82f6, #6366f1)',
-    defaultEmail: 'admin@hiretrack.com',
-    hint: 'admin@hiretrack.com / admin123',
+    title: 'HR Admin',
+    subtitle: 'Complete hiring pipeline at your fingertips',
+    emoji: '🏢',
+    grad: 'linear-gradient(135deg, #4f8ef7 0%, #6366f1 100%)',
+    glow: 'rgba(79,142,247,0.3)',
+    color: '#4f8ef7',
+    border: 'rgba(79,142,247,0.25)',
+    demoEmail: 'admin@hiretrack.com',
+    demoPass: 'admin123',
     canRegister: false,
   },
   interviewer: {
-    title: 'Interviewer Portal',
-    subtitle: 'View your schedule & submit feedback',
-    icon: '👨‍💼',
+    title: 'Interviewer',
+    subtitle: 'View schedule, conduct interviews, submit feedback',
+    emoji: '👨‍💼',
+    grad: 'linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)',
+    glow: 'rgba(139,92,246,0.3)',
     color: '#8b5cf6',
-    gradient: 'linear-gradient(135deg, #8b5cf6, #a855f7)',
-    defaultEmail: 'rahul@company.com',
-    hint: 'rahul@company.com / rahul123',
+    border: 'rgba(139,92,246,0.25)',
+    demoEmail: 'rahul@company.com',
+    demoPass: 'rahul123',
     canRegister: false,
   },
   candidate: {
-    title: 'Candidate Portal',
-    subtitle: 'Track your application journey',
-    icon: '🎯',
+    title: 'Candidate',
+    subtitle: 'Track your application and interview journey',
+    emoji: '🎯',
+    grad: 'linear-gradient(135deg, #10b981 0%, #14b8a6 100%)',
+    glow: 'rgba(16,185,129,0.3)',
     color: '#10b981',
-    gradient: 'linear-gradient(135deg, #10b981, #059669)',
-    defaultEmail: 'anjali@gmail.com',
-    hint: 'anjali@gmail.com / anjali123',
+    border: 'rgba(16,185,129,0.25)',
+    demoEmail: 'anjali@gmail.com',
+    demoPass: 'anjali123',
     canRegister: true,
   },
 };
@@ -43,7 +49,7 @@ const PORTAL_CONFIG = {
 export default function LoginPage() {
   const { portalType } = useParams<{ portalType: string }>();
   const portal = (portalType as PortalType) ?? 'admin';
-  const config = PORTAL_CONFIG[portal] ?? PORTAL_CONFIG.admin;
+  const cfg = CONFIGS[portal] ?? CONFIGS.admin;
 
   const navigate = useNavigate();
   const { signIn } = useAuth();
@@ -51,78 +57,87 @@ export default function LoginPage() {
   const [isRegister, setIsRegister] = useState(false);
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', password: '', phone: '', position: '' });
 
-  const [form, setForm] = useState({
-    name: '', email: '', password: '', phone: '', position: '',
-  });
+  const inp = (field: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
+    setForm(f => ({ ...f, [field]: e.target.value }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.email || !form.password) { toast.error('Email and password required'); return; }
     if (isRegister && !form.name) { toast.error('Name is required'); return; }
-
     setLoading(true);
     try {
-      let res;
-      if (isRegister) {
-        res = await registerCandidate({ name: form.name, email: form.email, password: form.password, phone: form.phone, position: form.position });
-      } else {
-        res = await login(form.email, form.password);
-      }
-
+      const res = isRegister
+        ? await registerCandidate({ name: form.name, email: form.email, password: form.password, phone: form.phone, position: form.position })
+        : await login(form.email, form.password);
       signIn(res.data);
-      toast.success(`Welcome back, ${res.data.name}!`);
-
-      // Route based on role
+      toast.success(`Welcome, ${res.data.name}! 👋`);
       const role = res.data.role;
       if (role === 'Admin') navigate('/admin/dashboard');
       else if (role === 'Interviewer') navigate('/portal/interviewer');
       else navigate('/portal/candidate');
     } catch (err: unknown) {
-      toast.error((err as Error).message ?? 'Login failed. Check credentials.');
-    } finally {
-      setLoading(false);
-    }
+      toast.error((err as Error).message ?? 'Login failed');
+    } finally { setLoading(false); }
   };
 
-  const fillDemo = () => setForm(f => ({ ...f, email: config.defaultEmail, password: portal === 'admin' ? 'admin123' : portal === 'interviewer' ? 'rahul123' : 'anjali123' }));
+  const fillDemo = () => setForm(f => ({ ...f, email: cfg.demoEmail, password: cfg.demoPass }));
+
+  const inputStyle: React.CSSProperties = {
+    width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(99,130,190,0.15)',
+    borderRadius: 11, color: '#f0f4ff', fontSize: 14, padding: '12px 14px', outline: 'none',
+    boxSizing: 'border-box', fontFamily: 'inherit', transition: 'all 0.2s',
+  };
+
+  const labelStyle: React.CSSProperties = {
+    fontSize: 11.5, fontWeight: 600, color: '#8fa4c8', display: 'block', marginBottom: 6, letterSpacing: 0.2,
+  };
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0a0f1e', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
-      {/* Background */}
-      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', top: '10%', left: '5%', width: 400, height: 400, borderRadius: '50%', background: `radial-gradient(circle, ${config.color}15, transparent 70%)` }} />
-        <div style={{ position: 'absolute', bottom: '10%', right: '5%', width: 300, height: 300, borderRadius: '50%', background: `radial-gradient(circle, ${config.color}10, transparent 70%)` }} />
+    <div style={{ minHeight: '100vh', background: '#040812', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, position: 'relative', overflow: 'hidden' }}>
+      {/* BG effects */}
+      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none' }}>
+        <div style={{ position: 'absolute', top: '15%', left: '10%', width: 400, height: 400, borderRadius: '50%', background: `radial-gradient(circle, ${cfg.glow.replace('0.3', '0.07')} 0%, transparent 70%)` }} />
+        <div style={{ position: 'absolute', bottom: '15%', right: '10%', width: 300, height: 300, borderRadius: '50%', background: `radial-gradient(circle, ${cfg.glow.replace('0.3', '0.05')} 0%, transparent 70%)` }} />
+        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(79,142,247,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(79,142,247,0.025) 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
       </div>
 
-      <div style={{ width: '100%', maxWidth: 440, position: 'relative' }}>
-        {/* Back button */}
-        <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#64748b', textDecoration: 'none', fontSize: 13, marginBottom: 24, transition: 'color 0.15s' }}
-          onMouseEnter={e => e.currentTarget.style.color = config.color}
-          onMouseLeave={e => e.currentTarget.style.color = '#64748b'}>
-          <ArrowLeft size={15} /> Back to Portal Select
+      <div style={{ width: '100%', maxWidth: 420, position: 'relative', zIndex: 1, animation: 'fadeUp 0.4s ease' }}>
+        <style>{`
+          @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+          .login-input:focus { border-color: ${cfg.color} !important; background: ${cfg.glow.replace('0.3','0.06')} !important; box-shadow: 0 0 0 3px ${cfg.glow.replace('0.3','0.15')} !important; }
+          .login-input:hover:not(:focus) { border-color: rgba(99,130,190,0.3) !important; }
+        `}</style>
+
+        {/* Back */}
+        <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#4a5d80', textDecoration: 'none', fontSize: 13, marginBottom: 24, transition: 'color 0.15s' }}
+          onMouseEnter={e => e.currentTarget.style.color = cfg.color}
+          onMouseLeave={e => e.currentTarget.style.color = '#4a5d80'}>
+          <ArrowLeft size={14} /> Back to portal select
         </Link>
 
         {/* Card */}
-        <div style={{ background: '#0f172a', border: `1px solid ${config.color}30`, borderRadius: 20, padding: 36, boxShadow: `0 20px 60px ${config.color}15` }}>
+        <div style={{ background: 'linear-gradient(135deg, rgba(13,21,38,0.95) 0%, rgba(7,13,26,0.98) 100%)', border: `1px solid ${cfg.border}`, borderRadius: 22, padding: 36, boxShadow: `0 24px 80px rgba(0,0,0,0.6), 0 0 60px ${cfg.glow.replace('0.3','0.1')}` }}>
           {/* Header */}
           <div style={{ textAlign: 'center', marginBottom: 28 }}>
-            <div style={{ fontSize: 44, marginBottom: 12, lineHeight: 1 }}>{config.icon}</div>
-            <h1 style={{ fontSize: 22, fontWeight: 800, color: '#f1f5f9', margin: '0 0 6px', letterSpacing: -0.5 }}>
-              {isRegister ? 'Create Account' : config.title}
+            <div style={{ fontSize: 46, lineHeight: 1, marginBottom: 14 }}>{cfg.emoji}</div>
+            <h1 style={{ fontSize: 22, fontWeight: 800, color: '#f0f4ff', margin: '0 0 6px', letterSpacing: -0.6 }}>
+              {isRegister ? 'Create Account' : `${cfg.title} Portal`}
             </h1>
-            <p style={{ color: '#64748b', fontSize: 13, margin: 0 }}>{config.subtitle}</p>
+            <p style={{ color: '#4a5d80', fontSize: 13, margin: 0, lineHeight: 1.5 }}>{cfg.subtitle}</p>
           </div>
 
-          {/* Demo hint */}
-          <div style={{ padding: '10px 14px', background: `${config.color}12`, border: `1px solid ${config.color}25`, borderRadius: 10, marginBottom: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          {/* Demo credentials pill */}
+          <div style={{ padding: '10px 14px', background: `${cfg.glow.replace('0.3','0.08')}`, border: `1px solid ${cfg.border}`, borderRadius: 12, marginBottom: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <div style={{ fontSize: 10, color: config.color, fontWeight: 700, marginBottom: 2 }}>DEMO CREDENTIALS</div>
-              <div style={{ fontSize: 12, color: '#94a3b8', fontFamily: 'monospace' }}>{config.hint}</div>
+              <div style={{ fontSize: 10, color: cfg.color, fontWeight: 700, letterSpacing: 0.6, marginBottom: 3 }}>DEMO CREDENTIALS</div>
+              <div style={{ fontSize: 12, color: '#8fa4c8', fontFamily: 'monospace' }}>{cfg.demoEmail} / {cfg.demoPass}</div>
             </div>
-            <button onClick={fillDemo}
-              style={{ padding: '5px 12px', borderRadius: 8, border: `1px solid ${config.color}40`, background: `${config.color}20`, color: config.color, fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>
-              Fill
+            <button onClick={fillDemo} style={{ padding: '5px 12px', borderRadius: 8, border: `1px solid ${cfg.border}`, background: `${cfg.glow.replace('0.3','0.12')}`, color: cfg.color, fontSize: 11, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', gap: 4, transition: 'all 0.15s' }}
+              onMouseEnter={e => { e.currentTarget.style.background = cfg.glow.replace('0.3','0.2'); }}
+              onMouseLeave={e => { e.currentTarget.style.background = cfg.glow.replace('0.3','0.12'); }}>
+              <Sparkles size={11} /> Fill
             </button>
           </div>
 
@@ -131,88 +146,53 @@ export default function LoginPage() {
             {isRegister && (
               <>
                 <div>
-                  <label style={{ fontSize: 12, fontWeight: 600, color: '#94a3b8', display: 'block', marginBottom: 6 }}>Full Name *</label>
-                  <input
-                    style={{ width: '100%', background: '#1e293b', border: '1px solid #1e3a5f', borderRadius: 10, color: '#f1f5f9', fontSize: 14, padding: '11px 14px', outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.15s' }}
-                    placeholder="Your full name"
-                    value={form.name}
-                    onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                    onFocus={e => e.target.style.borderColor = config.color}
-                    onBlur={e => e.target.style.borderColor = '#1e3a5f'}
-                  />
+                  <label style={labelStyle}>Full Name *</label>
+                  <input className="login-input" style={inputStyle} placeholder="Your full name" value={form.name} onChange={inp('name')} />
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                   <div>
-                    <label style={{ fontSize: 12, fontWeight: 600, color: '#94a3b8', display: 'block', marginBottom: 6 }}>Phone</label>
-                    <input
-                      style={{ width: '100%', background: '#1e293b', border: '1px solid #1e3a5f', borderRadius: 10, color: '#f1f5f9', fontSize: 14, padding: '11px 14px', outline: 'none', boxSizing: 'border-box' }}
-                      placeholder="9876543210"
-                      value={form.phone}
-                      onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
-                    />
+                    <label style={labelStyle}>Phone</label>
+                    <input className="login-input" style={inputStyle} placeholder="9876543210" value={form.phone} onChange={inp('phone')} />
                   </div>
                   <div>
-                    <label style={{ fontSize: 12, fontWeight: 600, color: '#94a3b8', display: 'block', marginBottom: 6 }}>Applying For</label>
-                    <input
-                      style={{ width: '100%', background: '#1e293b', border: '1px solid #1e3a5f', borderRadius: 10, color: '#f1f5f9', fontSize: 14, padding: '11px 14px', outline: 'none', boxSizing: 'border-box' }}
-                      placeholder="Software Engineer"
-                      value={form.position}
-                      onChange={e => setForm(f => ({ ...f, position: e.target.value }))}
-                    />
+                    <label style={labelStyle}>Applying For</label>
+                    <input className="login-input" style={inputStyle} placeholder="Software Engineer" value={form.position} onChange={inp('position')} />
                   </div>
                 </div>
               </>
             )}
 
             <div>
-              <label style={{ fontSize: 12, fontWeight: 600, color: '#94a3b8', display: 'block', marginBottom: 6 }}>Email Address *</label>
-              <input
-                type="email"
-                style={{ width: '100%', background: '#1e293b', border: '1px solid #1e3a5f', borderRadius: 10, color: '#f1f5f9', fontSize: 14, padding: '11px 14px', outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.15s' }}
-                placeholder="you@example.com"
-                value={form.email}
-                onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                onFocus={e => e.target.style.borderColor = config.color}
-                onBlur={e => e.target.style.borderColor = '#1e3a5f'}
-              />
+              <label style={labelStyle}>Email Address *</label>
+              <input className="login-input" style={inputStyle} type="email" placeholder="you@example.com" value={form.email} onChange={inp('email')} />
             </div>
 
             <div>
-              <label style={{ fontSize: 12, fontWeight: 600, color: '#94a3b8', display: 'block', marginBottom: 6 }}>Password *</label>
+              <label style={labelStyle}>Password *</label>
               <div style={{ position: 'relative' }}>
-                <input
-                  type={showPass ? 'text' : 'password'}
-                  style={{ width: '100%', background: '#1e293b', border: '1px solid #1e3a5f', borderRadius: 10, color: '#f1f5f9', fontSize: 14, padding: '11px 44px 11px 14px', outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.15s' }}
-                  placeholder="••••••••"
-                  value={form.password}
-                  onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
-                  onFocus={e => e.target.style.borderColor = config.color}
-                  onBlur={e => e.target.style.borderColor = '#1e3a5f'}
-                />
+                <input className="login-input" style={{ ...inputStyle, paddingRight: 44 }} type={showPass ? 'text' : 'password'} placeholder="••••••••" value={form.password} onChange={inp('password')} />
                 <button type="button" onClick={() => setShowPass(s => !s)}
-                  style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}>
+                  style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#4a5d80', display: 'flex', transition: 'color 0.15s' }}
+                  onMouseEnter={e => e.currentTarget.style.color = cfg.color}
+                  onMouseLeave={e => e.currentTarget.style.color = '#4a5d80'}>
                   {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
             </div>
 
-            <button
-              type="submit"
-              disabled={loading}
-              style={{ marginTop: 4, padding: '13px', borderRadius: 10, border: 'none', cursor: loading ? 'not-allowed' : 'pointer', background: loading ? '#1e293b' : config.gradient, color: 'white', fontSize: 15, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, transition: 'opacity 0.15s' }}
-            >
-              {loading ? <><Loader2 size={16} style={{ animation: 'spin 1s linear infinite' }} /> Signing in...</> : (isRegister ? 'Create Account' : `Sign in to ${portal.charAt(0).toUpperCase() + portal.slice(1)} Portal`)}
+            <button type="submit" disabled={loading}
+              style={{ marginTop: 6, padding: '13px', borderRadius: 12, border: 'none', cursor: loading ? 'not-allowed' : 'pointer', background: loading ? 'rgba(255,255,255,0.06)' : cfg.grad, color: 'white', fontSize: 14, fontWeight: 700, letterSpacing: -0.1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, transition: 'all 0.2s', fontFamily: 'inherit', boxShadow: loading ? 'none' : `0 4px 20px ${cfg.glow}, inset 0 1px 0 rgba(255,255,255,0.15)` }}
+              onMouseEnter={e => { if (!loading) { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = `0 8px 28px ${cfg.glow}, inset 0 1px 0 rgba(255,255,255,0.15)`; } }}
+              onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = loading ? 'none' : `0 4px 20px ${cfg.glow}, inset 0 1px 0 rgba(255,255,255,0.15)`; }}>
+              {loading ? <><Loader2 size={16} style={{ animation: 'spin 1s linear infinite' }} /> Signing in...</> : isRegister ? '✦ Create Account' : `✦ Sign in to ${cfg.title}`}
             </button>
           </form>
 
-          {/* Register toggle for candidates */}
-          {config.canRegister && (
+          {cfg.canRegister && (
             <div style={{ textAlign: 'center', marginTop: 20 }}>
-              <span style={{ fontSize: 13, color: '#64748b' }}>
-                {isRegister ? 'Already registered? ' : "Don't have an account? "}
-              </span>
+              <span style={{ fontSize: 13, color: '#4a5d80' }}>{isRegister ? 'Already registered? ' : "Don't have an account? "}</span>
               <button onClick={() => setIsRegister(r => !r)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, fontWeight: 700, color: config.color }}>
+                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, fontWeight: 700, color: cfg.color, fontFamily: 'inherit' }}>
                 {isRegister ? 'Sign in' : 'Register here'}
               </button>
             </div>
