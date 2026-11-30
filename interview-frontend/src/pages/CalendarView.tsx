@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Video, MapPin } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Video, MapPin, CalendarDays, UserRound } from 'lucide-react';
 import { getInterviews } from '../api/interviews';
 import type { Interview } from '../types';
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, isSameMonth, addMonths, subMonths, getDay, startOfWeek } from 'date-fns';
@@ -144,7 +144,7 @@ export default function CalendarView() {
             <div style={{ padding: '12px 16px' }}>
               {selectedInterviews.length === 0 ? (
                 <div className="empty-state" style={{ padding: '30px 20px' }}>
-                  <div style={{ fontSize: 32, opacity: 0.3 }}>📅</div>
+                  <CalendarDays size={32} style={{ opacity: 0.25, color: 'var(--text-muted)' }} />
                   <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>No interviews scheduled</div>
                 </div>
               ) : (
@@ -178,8 +178,8 @@ export default function CalendarView() {
                         </span>
                       </div>
                       {iv.interviewerName && (
-                        <div style={{ marginTop: 6, fontSize: 11, color: 'var(--text-muted)' }}>
-                          👤 {iv.interviewerName}
+                        <div style={{ marginTop: 6, fontSize: 11, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 4 }}>
+                          <UserRound size={11} /> {iv.interviewerName}
                         </div>
                       )}
                       {iv.meetingLink && (

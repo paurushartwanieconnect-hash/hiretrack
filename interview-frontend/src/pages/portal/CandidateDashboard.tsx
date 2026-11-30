@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Calendar, Clock, Code2, Star, Briefcase, LogOut, Video, MapPin, ChevronRight, CheckCircle, AlertCircle } from 'lucide-react';
+import {
+  CalendarRange, Timer, CodeXml, BriefcaseBusiness,
+  LogOut, Video, MapPin, ChevronRight, CircleCheckBig,
+  AlertCircle, CalendarCheck2, UsersRound, Radar,
+} from 'lucide-react';
 import { format } from 'date-fns';
 import toast from 'react-hot-toast';
 import api from '../../api/client';
@@ -135,14 +139,16 @@ export default function CandidateDashboard() {
         {/* Stats */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 14, marginBottom: 24 }}>
           {[
-            { label: 'Total Interviews', value: stats.totalInterviews, icon: '🗓', color: '#3b82f6' },
-            { label: 'Completed', value: stats.completedInterviews, icon: '✅', color: '#10b981' },
-            { label: 'Upcoming', value: stats.upcomingInterviews, icon: '⏰', color: '#f59e0b' },
-            { label: 'Avg Rating', value: stats.avgRating || '—', icon: '⭐', color: '#f59e0b' },
-            { label: 'Code Tests', value: stats.codeTests, icon: '💻', color: '#8b5cf6' },
+            { label: 'Total Interviews',    value: stats.totalInterviews,     Icon: CalendarRange,   color: '#4f8ef7' },
+            { label: 'Completed',           value: stats.completedInterviews, Icon: CircleCheckBig,  color: '#10b981' },
+            { label: 'Upcoming',            value: stats.upcomingInterviews,  Icon: Timer,           color: '#fbbf24' },
+            { label: 'Avg Rating',          value: stats.avgRating || '—',    Icon: CalendarCheck2,  color: '#fbbf24' },
+            { label: 'Code Tests',          value: stats.codeTests,           Icon: CodeXml,         color: '#8b5cf6' },
           ].map(s => (
             <div key={s.label} style={{ background: '#0f172a', border: '1px solid #1e3a5f', borderRadius: 12, padding: '16px 18px' }}>
-              <div style={{ fontSize: 22, marginBottom: 6 }}>{s.icon}</div>
+              <div style={{ marginBottom: 6 }}>
+                <s.Icon size={20} style={{ color: s.color }} />
+              </div>
               <div style={{ fontSize: 24, fontWeight: 800, color: s.color, lineHeight: 1 }}>{s.value}</div>
               <div style={{ fontSize: 11, color: '#64748b', marginTop: 4, fontWeight: 600 }}>{s.label}</div>
             </div>

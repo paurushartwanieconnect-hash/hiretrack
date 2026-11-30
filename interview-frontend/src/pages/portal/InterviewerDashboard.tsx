@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LogOut, Video, MapPin, Star, MessageSquare, CheckCircle, Clock, AlertTriangle } from 'lucide-react';
+import {
+  LogOut, Video, MapPin, MessageSquareText, CircleCheckBig,
+  Timer, AlertTriangle, CalendarRange, CalendarClock, MessageCircleWarning,
+  StarIcon, UsersRound,
+} from 'lucide-react';
 import { format } from 'date-fns';
 import toast from 'react-hot-toast';
 import api from '../../api/client';
@@ -126,14 +130,16 @@ export default function InterviewerDashboard() {
         {/* Stats */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 14, marginBottom: 24 }}>
           {[
-            { label: 'Total Interviews', value: stats.totalInterviews, icon: '🗓', color: '#8b5cf6' },
-            { label: 'Today', value: stats.todayCount, icon: '📅', color: '#3b82f6' },
-            { label: 'Upcoming', value: stats.pendingCount, icon: '⏰', color: '#06b6d4' },
-            { label: 'Need Feedback', value: stats.needFeedbackCount, icon: '📝', color: '#f59e0b' },
-            { label: 'Avg Rating Given', value: stats.avgRating || '—', icon: '⭐', color: '#10b981' },
+            { label: 'Total Interviews',  value: stats.totalInterviews,      Icon: CalendarRange,         color: '#8b5cf6' },
+            { label: 'Today',             value: stats.todayCount,            Icon: CalendarClock,         color: '#4f8ef7' },
+            { label: 'Upcoming',          value: stats.pendingCount,          Icon: Timer,                 color: '#22d3ee' },
+            { label: 'Need Feedback',     value: stats.needFeedbackCount,     Icon: MessageCircleWarning,  color: '#fbbf24' },
+            { label: 'Avg Rating Given',  value: stats.avgRating || '—',     Icon: StarIcon,              color: '#10b981' },
           ].map(s => (
             <div key={s.label} style={{ background: '#0f172a', border: '1px solid #1e3a5f', borderRadius: 12, padding: '16px 18px' }}>
-              <div style={{ fontSize: 22, marginBottom: 6 }}>{s.icon}</div>
+              <div style={{ marginBottom: 6 }}>
+                <s.Icon size={20} style={{ color: s.color }} />
+              </div>
               <div style={{ fontSize: 24, fontWeight: 800, color: s.color, lineHeight: 1 }}>{s.value}</div>
               <div style={{ fontSize: 11, color: '#64748b', marginTop: 4, fontWeight: 600 }}>{s.label}</div>
             </div>
@@ -163,8 +169,11 @@ export default function InterviewerDashboard() {
         {(() => {
           const list = activeTab === 'upcoming' ? data.upcomingInterviews : activeTab === 'feedback' ? data.needFeedback : data.recentInterviews;
           if (list.length === 0) return (
-            <div style={{ textAlign: 'center', padding: 40, color: '#374151' }}>
-              {activeTab === 'feedback' ? '🎉 All feedback submitted!' : 'No interviews here.'}
+            <div style={{ textAlign: 'center', padding: 40, color: '#374151', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+              {activeTab === 'feedback'
+                ? <><CircleCheckBig size={32} style={{ color: '#10b981', opacity: 0.6 }} /><span style={{ fontSize: 14, color: '#94a3b8' }}>All feedback submitted!</span></>
+                : <span>No interviews here.</span>
+              }
             </div>
           );
           return (
@@ -194,7 +203,9 @@ export default function InterviewerDashboard() {
                     </span>
                     {iv.rating && (
                       <span style={{ display: 'flex', gap: 2 }}>
-                        {[1,2,3,4,5].map(s => <span key={s} style={{ color: s <= iv.rating! ? '#f59e0b' : '#1e3a5f', fontSize: 13 }}>★</span>)}
+                        {[1,2,3,4,5].map(s => (
+                          <StarIcon key={s} size={13} style={{ color: s <= iv.rating! ? '#fbbf24' : '#1e3a5f' }} />
+                        ))}
                       </span>
                     )}
                     {iv.meetingLink && iv.status === 'Scheduled' && (
@@ -205,8 +216,8 @@ export default function InterviewerDashboard() {
                     )}
                     {activeTab === 'feedback' && (
                       <button onClick={() => { setFeedbackModal(iv); setFeedbackForm({ rating: 4, feedback: '' }); }}
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '4px 12px', borderRadius: 20, border: '1px solid rgba(245,158,11,0.4)', background: 'rgba(245,158,11,0.15)', color: '#f59e0b', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>
-                        <MessageSquare size={11} /> Submit Feedback
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '4px 12px', borderRadius: 20, border: '1px solid rgba(245,158,11,0.4)', background: 'rgba(245,158,11,0.15)', color: '#fbbf24', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>
+                        <MessageSquareText size={11} /> Submit Feedback
                       </button>
                     )}
                   </div>
@@ -229,7 +240,7 @@ export default function InterviewerDashboard() {
           <div style={{ background: '#0f172a', border: '1px solid #2d4a6e', borderRadius: 16, width: '100%', maxWidth: 480, boxShadow: '0 20px 60px rgba(0,0,0,0.5)' }}>
             <div style={{ padding: '18px 24px', borderBottom: '1px solid #1e3a5f', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9' }}>Submit Feedback</div>
-              <button onClick={() => setFeedbackModal(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', fontSize: 18 }}>✕</button>
+              <button onClick={() => setFeedbackModal(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', display: 'flex' }}><UsersRound size={0} /><span style={{fontSize:16, lineHeight:1}}>✕</span></button>
             </div>
             <div style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div style={{ padding: 12, background: 'rgba(139,92,246,0.1)', borderRadius: 8, fontSize: 13, color: '#94a3b8' }}>
@@ -240,8 +251,8 @@ export default function InterviewerDashboard() {
                 <div style={{ display: 'flex', gap: 8 }}>
                   {[1, 2, 3, 4, 5].map(r => (
                     <button key={r} onClick={() => setFeedbackForm(f => ({ ...f, rating: r }))}
-                      style={{ width: 40, height: 40, borderRadius: 10, border: `1px solid ${feedbackForm.rating >= r ? '#f59e0b' : '#1e3a5f'}`, background: feedbackForm.rating >= r ? 'rgba(245,158,11,0.2)' : 'transparent', color: feedbackForm.rating >= r ? '#f59e0b' : '#374151', fontSize: 20, cursor: 'pointer', transition: 'all 0.15s' }}>
-                      ★
+                      style={{ width: 40, height: 40, borderRadius: 10, border: `1px solid ${feedbackForm.rating >= r ? '#fbbf24' : '#1e3a5f'}`, background: feedbackForm.rating >= r ? 'rgba(251,191,36,0.15)' : 'transparent', cursor: 'pointer', transition: 'all 0.15s', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <StarIcon size={18} style={{ color: feedbackForm.rating >= r ? '#fbbf24' : '#374151' }} />
                     </button>
                   ))}
                   <span style={{ fontSize: 20, fontWeight: 800, color: '#f1f5f9', marginLeft: 8, alignSelf: 'center' }}>{feedbackForm.rating}/5</span>
@@ -261,7 +272,7 @@ export default function InterviewerDashboard() {
               <button onClick={() => setFeedbackModal(null)} style={{ padding: '9px 18px', borderRadius: 8, border: '1px solid #1e3a5f', background: 'transparent', color: '#94a3b8', fontSize: 13, cursor: 'pointer' }}>Cancel</button>
               <button onClick={handleFeedbackSubmit} disabled={submitting}
                 style={{ padding: '9px 20px', borderRadius: 8, border: 'none', background: 'linear-gradient(135deg,#8b5cf6,#a855f7)', color: 'white', fontSize: 13, fontWeight: 700, cursor: submitting ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
-                <CheckCircle size={14} /> {submitting ? 'Submitting...' : 'Submit Feedback'}
+                <CircleCheckBig size={14} /> {submitting ? 'Submitting...' : 'Submit Feedback'}
               </button>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, X, CalendarCheck, Star } from 'lucide-react';
+import { Plus, X, CalendarRange, StarIcon } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { getInterviews, createInterview, updateInterview, deleteInterview } from '../api/interviews';
 import { getCandidates } from '../api/candidates';
@@ -142,7 +142,7 @@ export default function Interviews() {
         {loading ? <div className="loading-spinner"><div className="spinner" /></div> :
           interviews.length === 0 ? (
             <div className="empty-state">
-              <CalendarCheck size={40} style={{ opacity: 0.3 }} />
+              <CalendarRange size={40} style={{ opacity: 0.3 }} />
               <div className="empty-state-title">No interviews found</div>
             </div>
           ) : (
@@ -184,7 +184,7 @@ export default function Interviews() {
                       <td>
                         <div style={{ display: 'flex', gap: 6 }}>
                           <button className="btn btn-ghost btn-sm" onClick={() => openFeedback(iv)}>
-                            <Star size={12} /> Feedback
+                            <StarIcon size={12} /> Feedback
                           </button>
                           <button className="btn btn-danger btn-sm btn-icon" onClick={() => handleDelete(iv.id)}>
                             <X size={13} />

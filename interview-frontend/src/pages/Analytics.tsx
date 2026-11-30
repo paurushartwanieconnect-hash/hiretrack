@@ -3,7 +3,7 @@ import {
   AreaChart, Area, BarChart, Bar, FunnelChart, Funnel, LabelList,
   XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend, CartesianGrid
 } from 'recharts';
-import { TrendingUp, Clock, Users, Target, Award, Briefcase } from 'lucide-react';
+import { TrendingUp, Clock, UsersRound, Crosshair, Trophy, BriefcaseBusiness } from 'lucide-react';
 import {
   getHiringFunnel, getWeeklyApplications, getByDepartment,
   getInterviewOutcomes, getAvgTimeToHire, getTopPositions
@@ -63,11 +63,11 @@ export default function Analytics() {
       {/* KPI Cards */}
       <div className="stats-grid" style={{ marginBottom: 24 }}>
         {[
-          { label: 'Total Applicants', value: totalApplicants, icon: Users, color: 'blue', sub: 'All time' },
-          { label: 'Conversion Rate', value: `${conversionRate}%`, icon: Target, color: 'green', sub: 'Applied → Hired' },
+          { label: 'Total Applicants', value: totalApplicants, icon: UsersRound, color: 'blue', sub: 'All time' },
+          { label: 'Conversion Rate', value: `${conversionRate}%`, icon: Crosshair, color: 'green', sub: 'Applied → Hired' },
           { label: 'Avg Time to Hire', value: `${timeToHire.avgDays}d`, icon: Clock, color: 'yellow', sub: 'From application' },
-          { label: 'Total Hired', value: timeToHire.totalHired, icon: Award, color: 'purple', sub: 'Successfully placed' },
-          { label: 'Open Positions', value: byDept.reduce((s, d) => s + d.openings, 0), icon: Briefcase, color: 'cyan', sub: 'Across departments' },
+          { label: 'Total Hired', value: timeToHire.totalHired, icon: Trophy, color: 'purple', sub: 'Successfully placed' },
+          { label: 'Open Positions', value: byDept.reduce((s, d) => s + d.openings, 0), icon: BriefcaseBusiness, color: 'cyan', sub: 'Across departments' },
           { label: 'Interviews Done', value: outcomes.reduce((s, o) => s + o.count, 0), icon: TrendingUp, color: 'orange', sub: 'All rounds' },
         ].map(({ label, value, icon: Icon, color, sub }) => (
           <div className="stat-card" key={label}>

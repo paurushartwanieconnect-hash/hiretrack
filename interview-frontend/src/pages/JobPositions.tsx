@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, X, MapPin, Users, Briefcase, Pencil, Trash2 } from 'lucide-react';
+import { Plus, X, MapPin, UsersRound, BriefcaseBusiness, PenLine, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../api/client';
 import type { JobPosition } from '../types';
@@ -90,7 +90,7 @@ export default function JobPositions() {
       {loading ? <div className="loading-spinner"><div className="spinner" /></div> :
         jobs.length === 0 ? (
           <div className="empty-state">
-            <Briefcase size={40} style={{ opacity: 0.3 }} />
+            <BriefcaseBusiness size={40} style={{ opacity: 0.3 }} />
             <div className="empty-state-title">No job positions yet</div>
             <div className="empty-state-desc">Post your first job opening</div>
           </div>
@@ -117,8 +117,8 @@ export default function JobPositions() {
                     <MapPin size={12} /> {j.location}
                   </span>
                   <span className={`badge ${typeColors[j.type] ?? 'badge-screening'}`}>{j.type}</span>
-                  <span className="flex items-center gap-2 text-sm text-muted">
-                    <Users size={12} /> {j.openings} opening{j.openings !== 1 ? 's' : ''}
+                <span style={{ fontSize: 11, color: '#64748b' }}>
+                    <UsersRound size={12} /> {j.openings} opening{j.openings !== 1 ? 's' : ''}
                   </span>
                 </div>
 
@@ -128,7 +128,7 @@ export default function JobPositions() {
 
                 <div className="job-actions">
                   <button className="btn btn-ghost btn-sm" onClick={() => openEdit(j)}>
-                    <Pencil size={12} /> Edit
+                    <PenLine size={12} /> Edit
                   </button>
                   <button className="btn btn-danger btn-sm" onClick={() => handleDelete(j.id, j.title)}>
                     <Trash2 size={12} /> Delete

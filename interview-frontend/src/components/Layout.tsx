@@ -1,9 +1,31 @@
 import { useState } from 'react';
 import { Outlet, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
-  LayoutDashboard, Users, CalendarCheck, UserCheck, Briefcase,
-  Bell, Search, ChevronRight, Code2, BarChart3, Kanban,
-  Calendar, X, TrendingUp, Sun, Moon
+  // Sidebar nav
+  LayoutGrid,          // Dashboard
+  TrendingUp,          // Analytics
+  UsersRound,          // Candidates
+  Columns3,            // Kanban
+  CalendarRange,       // Interviews
+  CalendarDays,        // Calendar
+  UserRoundCog,        // Interviewers
+  BriefcaseBusiness,   // Job Positions
+  SquareTerminal,      // Code Interview
+  // Topbar
+  BellDot,
+  Search,
+  ChevronRight,
+  X,
+  SunMedium,
+  MoonStar,
+  LogOut,
+  // Search results
+  UserRound,
+  CalendarCheck2,
+  // Notifications
+  CalendarClock,
+  UserPlus,
+  MessageCircleWarning,
 } from 'lucide-react';
 import { getCandidates } from '../api/candidates';
 import { getInterviews } from '../api/interviews';
@@ -14,35 +36,35 @@ const navGroups = [
   {
     label: 'Main',
     items: [
-      { path: '/admin/dashboard',  label: 'Dashboard',   icon: LayoutDashboard },
-      { path: '/admin/analytics',  label: 'Analytics',   icon: BarChart3,  badge: 'NEW' },
+      { path: '/admin/dashboard',  label: 'Dashboard',    icon: LayoutGrid },
+      { path: '/admin/analytics',  label: 'Analytics',    icon: TrendingUp,       badge: 'NEW' },
     ]
   },
   {
     label: 'Candidates',
     items: [
-      { path: '/admin/candidates', label: 'Candidates',  icon: Users },
-      { path: '/admin/kanban',     label: 'Kanban Board', icon: Kanban,     badge: 'NEW' },
+      { path: '/admin/candidates', label: 'Candidates',   icon: UsersRound },
+      { path: '/admin/kanban',     label: 'Kanban Board', icon: Columns3,         badge: 'NEW' },
     ]
   },
   {
     label: 'Interviews',
     items: [
-      { path: '/admin/interviews', label: 'Interviews',  icon: CalendarCheck },
-      { path: '/admin/calendar',   label: 'Calendar',    icon: Calendar,   badge: 'NEW' },
+      { path: '/admin/interviews', label: 'Interviews',   icon: CalendarRange },
+      { path: '/admin/calendar',   label: 'Calendar',     icon: CalendarDays,     badge: 'NEW' },
     ]
   },
   {
     label: 'Team',
     items: [
-      { path: '/admin/interviewers', label: 'Interviewers', icon: UserCheck },
-      { path: '/admin/jobs',         label: 'Job Positions', icon: Briefcase },
+      { path: '/admin/interviewers', label: 'Interviewers',  icon: UserRoundCog },
+      { path: '/admin/jobs',         label: 'Job Positions', icon: BriefcaseBusiness },
     ]
   },
   {
     label: 'Coding',
     items: [
-      { path: '/admin/code-interview', label: 'Code Interview', icon: Code2, badge: 'IDE' },
+      { path: '/admin/code-interview', label: 'Code Interview', icon: SquareTerminal, badge: 'IDE' },
     ]
   },
 ];
@@ -64,9 +86,9 @@ export default function Layout() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
   const notifications = [
-    { title: 'Interview Scheduled', desc: 'Anjali Verma – Technical Round at 3 PM', time: '5m ago', color: '#3b82f6', dot: '🗓' },
-    { title: 'New Application', desc: 'Rohit Gupta applied for Product Manager', time: '32m ago', color: '#10b981', dot: '👤' },
-    { title: 'Feedback Pending', desc: '2 interviews completed without feedback', time: '2h ago', color: '#f59e0b', dot: '⚠️' },
+    { title: 'Interview Scheduled', desc: 'Anjali Verma – Technical Round at 3 PM', time: '5m ago', icon: CalendarClock, color: '#4f8ef7', bg: 'rgba(79,142,247,0.12)' },
+    { title: 'New Application',     desc: 'Rohit Gupta applied for Product Manager', time: '32m ago', icon: UserPlus, color: '#10b981', bg: 'rgba(16,185,129,0.12)' },
+    { title: 'Feedback Pending',    desc: '2 interviews need your feedback',          time: '2h ago',  icon: MessageCircleWarning, color: '#fbbf24', bg: 'rgba(251,191,36,0.12)' },
   ];
 
   const handleSearch = async (q: string) => {
@@ -170,7 +192,7 @@ export default function Layout() {
                       onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-card-hover)'}
                       onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
                     >
-                      <span style={{ fontSize: 16 }}>{r.type === 'candidate' ? '👤' : '🗓'}</span>
+                      <span style={{ fontSize: 16 }}>{r.type === 'candidate' ? <UserRound size={16} style={{color:'var(--blue)'}} /> : <CalendarCheck2 size={16} style={{color:'var(--green)'}} />}</span>
                       <div>
                         <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' }}>{r.label}</div>
                         <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{r.sub}</div>
@@ -183,37 +205,45 @@ export default function Layout() {
 
             {/* Theme toggle */}
             <button className="icon-btn" onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')} title="Toggle theme">
-              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+              {theme === 'dark' ? <SunMedium size={16} /> : <MoonStar size={16} />}
             </button>
 
             {/* Notifications */}
             <div style={{ position: 'relative' }}>
               <button className="icon-btn notif-btn" onClick={() => setNotifOpen(o => !o)}>
-                <Bell size={18} />
+                <BellDot size={17} />
                 <span className="notif-badge">{notifications.length}</span>
               </button>
               {notifOpen && (
-                <div style={{ position: 'absolute', right: 0, top: '110%', width: 320, background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 14, zIndex: 200, boxShadow: 'var(--shadow)', overflow: 'hidden' }}>
-                  <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)' }}>Notifications</span>
-                    <button onClick={() => setNotifOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}><X size={14} /></button>
+                <div style={{ position: 'absolute', right: 0, top: '110%', width: 328, background: 'var(--bg-card)', border: '1px solid var(--border-md)', borderRadius: 16, zIndex: 200, boxShadow: 'var(--shadow-lg)', overflow: 'hidden' }}>
+                  <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div>
+                      <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)' }}>Notifications</span>
+                      <span style={{ marginLeft: 8, fontSize: 11, fontWeight: 700, padding: '1px 7px', borderRadius: 10, background: 'var(--blue-bg)', color: 'var(--blue)' }}>{notifications.length} new</span>
+                    </div>
+                    <button onClick={() => setNotifOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', display: 'flex' }}><X size={15} /></button>
                   </div>
-                  {notifications.map((n, i) => (
-                    <div key={i} style={{ padding: '12px 16px', borderBottom: i < notifications.length - 1 ? '1px solid var(--border)' : 'none', cursor: 'pointer' }}
-                      onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-card-hover)'}
-                      onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
-                      <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                        <span style={{ fontSize: 20, flexShrink: 0 }}>{n.dot}</span>
-                        <div style={{ flex: 1 }}>
-                          <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 2 }}>{n.title}</div>
-                          <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{n.desc}</div>
-                          <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 4 }}>{n.time}</div>
+                  {notifications.map((n, i) => {
+                    const Icon = n.icon;
+                    return (
+                      <div key={i} style={{ padding: '13px 18px', borderBottom: i < notifications.length - 1 ? '1px solid var(--border)' : 'none', cursor: 'pointer', transition: 'background 0.15s' }}
+                        onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.03)'}
+                        onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                        <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+                          <div style={{ width: 34, height: 34, borderRadius: 9, background: n.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                            <Icon size={16} style={{ color: n.color }} />
+                          </div>
+                          <div style={{ flex: 1 }}>
+                            <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 2 }}>{n.title}</div>
+                            <div style={{ fontSize: 11.5, color: 'var(--text-muted)', lineHeight: 1.4 }}>{n.desc}</div>
+                            <div style={{ fontSize: 10.5, color: 'var(--text-dim)', marginTop: 5 }}>{n.time}</div>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
-                  <div style={{ padding: '10px 16px', textAlign: 'center' }}>
-                    <button style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: 'var(--accent)', fontWeight: 600 }}>Mark all as read</button>
+                    );
+                  })}
+                  <div style={{ padding: '11px 18px', textAlign: 'center', borderTop: '1px solid var(--border)', background: 'rgba(0,0,0,0.1)' }}>
+                    <button style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: 'var(--blue)', fontWeight: 600, fontFamily: 'inherit' }}>Mark all as read</button>
                   </div>
                 </div>
               )}
@@ -222,10 +252,11 @@ export default function Layout() {
             <div className="topbar-avatar" title={user?.name ?? 'Admin'}>{user?.name?.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase() ?? 'PA'}</div>
             <button
               onClick={() => { signOut(); navigate('/'); }}
-              style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 8, border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 12, fontWeight: 600 }}
-              title="Logout"
+              style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 8, border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 12, fontWeight: 600, fontFamily: 'inherit', transition: 'all 0.15s' }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--border-md)'; e.currentTarget.style.color = 'var(--text-primary)'; }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.color = 'var(--text-muted)'; }}
             >
-              ⎋ Logout
+              <LogOut size={13} /> Logout
             </button>
           </div>
         </header>

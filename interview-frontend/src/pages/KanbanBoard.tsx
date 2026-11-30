@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
-import { Plus, GripVertical, Mail, Phone, ExternalLink, ChevronRight } from 'lucide-react';
+import { Plus, GripVertical, ChevronRight, CalendarRange, Mail, Phone, UserRound } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { getCandidates, updateCandidateStatus } from '../api/candidates';
 import type { Candidate } from '../types';
@@ -144,8 +144,8 @@ export default function KanbanBoard() {
                         {format(new Date(c.appliedDate), 'dd MMM')}
                       </span>
                       {c.interviewCount > 0 && (
-                        <span style={{ fontSize: 10, fontWeight: 600, padding: '1px 6px', borderRadius: 10, background: 'rgba(59,130,246,0.15)', color: '#3b82f6' }}>
-                          {c.interviewCount} 🎯
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 3, fontSize: 10, fontWeight: 600, padding: '1px 6px', borderRadius: 10, background: 'rgba(79,142,247,0.15)', color: '#4f8ef7' }}>
+                          <CalendarRange size={9} /> {c.interviewCount}
                         </span>
                       )}
                     </div>
@@ -187,13 +187,15 @@ export default function KanbanBoard() {
             <div className="modal-body">
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
                 {[
-                  { label: 'Email', value: preview.email, icon: '✉' },
-                  { label: 'Phone', value: preview.phone || '—', icon: '📞' },
-                  { label: 'Applied', value: format(new Date(preview.appliedDate), 'dd MMM yyyy'), icon: '📅' },
-                  { label: 'Interviews', value: `${preview.interviewCount} scheduled`, icon: '🎯' },
-                ].map(({ label, value, icon }) => (
+                  { label: 'Email',      value: preview.email,                                               Icon: Mail },
+                  { label: 'Phone',      value: preview.phone || '—',                                       Icon: Phone },
+                  { label: 'Applied',    value: format(new Date(preview.appliedDate), 'dd MMM yyyy'),       Icon: CalendarRange },
+                  { label: 'Interviews', value: `${preview.interviewCount} scheduled`,                      Icon: UserRound },
+                ].map(({ label, value, Icon }) => (
                   <div key={label} style={{ padding: 12, background: 'var(--bg-surface)', borderRadius: 8, border: '1px solid var(--border)' }}>
-                    <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600, marginBottom: 4 }}>{icon} {label.toUpperCase()}</div>
+                    <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 4 }}>
+                      <Icon size={10} /> {label.toUpperCase()}
+                    </div>
                     <div style={{ fontSize: 13, color: 'var(--text-primary)', fontWeight: 600 }}>{value}</div>
                   </div>
                 ))}

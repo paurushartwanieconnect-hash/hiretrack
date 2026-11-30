@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { X, Plus, Trash2, Mail, Phone, Calendar, FileText, MessageSquare, Star } from 'lucide-react';
+import { X, Plus, Trash2, Mail, Phone, CalendarDays, FileText, MessageSquareText, StarIcon, CalendarRange } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { getInterviews } from '../api/interviews';
 import { getNotesByCandidateId, createNote, deleteNote, type Note } from '../api/notes';
@@ -156,7 +156,7 @@ export default function CandidateProfile({ candidate, onClose, onStatusChange }:
           {tab === 'interviews' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {interviews.length === 0 ? (
-                <div className="empty-state"><div style={{ fontSize: 32, opacity: 0.3 }}>📅</div><div className="empty-state-title">No interviews yet</div></div>
+                <div className="empty-state"><CalendarRange size={28} style={{ opacity: 0.3, color: 'var(--text-muted)' }} /><div className="empty-state-title">No interviews yet</div></div>
               ) : interviews.map(iv => (
                 <div key={iv.id} style={{ padding: 14, background: 'var(--bg-surface)', borderRadius: 10, border: '1px solid var(--border)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
@@ -168,7 +168,7 @@ export default function CandidateProfile({ candidate, onClose, onStatusChange }:
                     <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>with {iv.interviewerName}</span>
                     {iv.rating && (
                       <span style={{ display: 'flex', gap: 2 }}>
-                        {[1,2,3,4,5].map(s => <span key={s} style={{ color: s <= iv.rating! ? '#f59e0b' : 'var(--border)' }}>★</span>)}
+                        {[1,2,3,4,5].map(s => <StarIcon key={s} size={12} style={{ color: s <= iv.rating! ? '#fbbf24' : 'var(--border-md)' }} />)}
                       </span>
                     )}
                   </div>
@@ -210,7 +210,7 @@ export default function CandidateProfile({ candidate, onClose, onStatusChange }:
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {notes.length === 0 ? (
                   <div className="empty-state" style={{ padding: '20px' }}>
-                    <MessageSquare size={28} style={{ opacity: 0.3 }} />
+                    <MessageSquareText size={28} style={{ opacity: 0.3 }} />
                     <div className="empty-state-title">No notes yet</div>
                   </div>
                 ) : notes.map(note => (

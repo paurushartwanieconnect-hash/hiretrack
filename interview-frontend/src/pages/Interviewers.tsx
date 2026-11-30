@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, X, Mail, UserCheck } from 'lucide-react';
+import { Plus, X, Mail, UserRoundCog } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../api/client';
 import { getInterviewers } from '../api/interviewers';
@@ -69,7 +69,7 @@ export default function Interviewers() {
       {loading ? <div className="loading-spinner"><div className="spinner" /></div> :
         interviewers.length === 0 ? (
           <div className="empty-state">
-            <UserCheck size={40} style={{ opacity: 0.3 }} />
+            <UserRoundCog size={40} style={{ opacity: 0.3 }} />
             <div className="empty-state-title">No interviewers yet</div>
             <div className="empty-state-desc">Add team members to your interview panel</div>
           </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, Pencil, Trash2, Search, X, UserPlus, Download, Eye, CheckSquare, Square, ChevronDown } from 'lucide-react';
+import { Plus, PenLine, Trash2, Search, X, UserRoundPlus, Download, Eye, SquareCheck, Square, ChevronDown } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { getCandidates, createCandidate, updateCandidate, deleteCandidate, updateCandidateStatus } from '../api/candidates';
 import api from '../api/client';
@@ -182,7 +182,7 @@ export default function Candidates() {
           <div className="loading-spinner"><div className="spinner" /></div>
         ) : candidates.length === 0 ? (
           <div className="empty-state">
-            <UserPlus size={40} style={{ opacity: 0.3 }} />
+            <UserRoundPlus size={40} style={{ opacity: 0.3 }} />
             <div className="empty-state-title">No candidates found</div>
             <div className="empty-state-desc">Add your first candidate or change the filters</div>
           </div>
@@ -194,7 +194,7 @@ export default function Candidates() {
                   <th style={{ width: 40 }}>
                     <div style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }} onClick={toggleAll}>
                       {selected.size === candidates.length && candidates.length > 0
-                        ? <CheckSquare size={15} style={{ color: 'var(--accent)' }} />
+                        ? <SquareCheck size={15} style={{ color: 'var(--blue)' }} />
                         : <Square size={15} style={{ color: 'var(--text-muted)' }} />}
                     </div>
                   </th>
@@ -212,7 +212,7 @@ export default function Candidates() {
                     <td>
                       <div style={{ cursor: 'pointer' }} onClick={() => toggleSelect(c.id)}>
                         {selected.has(c.id)
-                          ? <CheckSquare size={15} style={{ color: 'var(--accent)' }} />
+                          ? <SquareCheck size={15} style={{ color: 'var(--blue)' }} />
                           : <Square size={15} style={{ color: 'var(--text-muted)' }} />}
                       </div>
                     </td>
@@ -244,7 +244,7 @@ export default function Candidates() {
                           <Eye size={13} />
                         </button>
                         <button className="btn btn-ghost btn-sm btn-icon" title="Edit" onClick={() => openEdit(c)}>
-                          <Pencil size={13} />
+                          <PenLine size={13} />
                         </button>
                         <button className="btn btn-danger btn-sm btn-icon" title="Delete" onClick={() => handleDelete(c.id, c.name)}>
                           <Trash2 size={13} />

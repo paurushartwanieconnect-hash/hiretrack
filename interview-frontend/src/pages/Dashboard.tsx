@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
-  Users, CalendarCheck, Clock, TrendingUp,
-  Briefcase, AlertCircle, User, Calendar, CheckCircle
+  UsersRound, CalendarRange, Timer, TrendingUp,
+  BriefcaseBusiness, AlertCircle, UserRound, CalendarDays, CircleCheckBig
 } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
@@ -43,12 +43,12 @@ export default function Dashboard() {
   const barData = Object.entries(stats.interviewsByType).map(([name, value]) => ({ name, value }));
 
   const statCards = [
-    { label: 'Total Candidates', value: stats.totalCandidates, icon: Users, color: 'blue', change: '+12% this month' },
-    { label: 'Total Interviews', value: stats.totalInterviews, icon: CalendarCheck, color: 'indigo', change: '+8% this month' },
-    { label: 'Scheduled Today', value: stats.scheduledToday, icon: Clock, color: 'yellow', change: 'Upcoming' },
-    { label: 'Hired This Month', value: stats.hiredThisMonth, icon: TrendingUp, color: 'green', change: 'Great progress!' },
-    { label: 'Open Positions', value: stats.openPositions, icon: Briefcase, color: 'cyan', change: 'Actively hiring' },
-    { label: 'Pending Feedback', value: stats.pendingFeedback, icon: AlertCircle, color: 'orange', change: 'Needs attention' },
+    { label: 'Total Candidates', value: stats.totalCandidates, icon: UsersRound,       color: 'blue',   change: '+12% this month' },
+    { label: 'Total Interviews', value: stats.totalInterviews, icon: CalendarRange,     color: 'indigo', change: '+8% this month'  },
+    { label: 'Scheduled Today',  value: stats.scheduledToday,  icon: Timer,             color: 'yellow', change: 'Upcoming'        },
+    { label: 'Hired This Month', value: stats.hiredThisMonth,  icon: TrendingUp,        color: 'green',  change: 'Great progress!' },
+    { label: 'Open Positions',   value: stats.openPositions,   icon: BriefcaseBusiness, color: 'cyan',   change: 'Actively hiring' },
+    { label: 'Pending Feedback', value: stats.pendingFeedback, icon: AlertCircle,       color: 'orange', change: 'Needs attention' },
   ];
 
   return (
@@ -173,9 +173,9 @@ export default function Dashboard() {
           <div className="activity-list">
             {stats.recentActivities.map((act, i) => {
               const IconMap: Record<string, React.FC<{ size: number }>> = {
-                user: User,
-                calendar: Calendar,
-                check: CheckCircle,
+                user: UserRound,
+                calendar: CalendarDays,
+                check: CircleCheckBig,
               };
               const Icon = IconMap[act.icon] ?? User;
               const colorMap: Record<string, string> = {
