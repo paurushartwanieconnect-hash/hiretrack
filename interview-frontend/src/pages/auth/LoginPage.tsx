@@ -93,10 +93,10 @@ export default function LoginPage() {
 
   const inputStyle: React.CSSProperties = {
     width: '100%',
-    background: 'rgba(255,255,255,0.04)',
-    border: '1px solid rgba(99,130,190,0.15)',
+    background: '#f7f8fc',
+    border: '1.5px solid #e4e8f0',
     borderRadius: 11,
-    color: '#f0f4ff',
+    color: '#0f172a',
     fontSize: 14,
     padding: '12px 14px',
     outline: 'none',
@@ -108,20 +108,20 @@ export default function LoginPage() {
   const labelStyle: React.CSSProperties = {
     fontSize: 11.5,
     fontWeight: 600,
-    color: '#8fa4c8',
+    color: '#475569',
     display: 'block',
     marginBottom: 6,
     letterSpacing: 0.2,
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: '#040812', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, position: 'relative', overflow: 'hidden' }}>
+    <div style={{ minHeight: '100vh', background: 'linear-gradient(145deg, #f0f4ff 0%, #e8ecf8 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, position: 'relative', overflow: 'hidden' }}>
 
       {/* BG */}
       <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none' }}>
-        <div style={{ position: 'absolute', top: '15%', left: '10%', width: 400, height: 400, borderRadius: '50%', background: `radial-gradient(circle, ${cfg.glow.replace('0.3','0.07')} 0%, transparent 70%)` }} />
-        <div style={{ position: 'absolute', bottom: '15%', right: '10%', width: 300, height: 300, borderRadius: '50%', background: `radial-gradient(circle, ${cfg.glow.replace('0.3','0.05')} 0%, transparent 70%)` }} />
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(79,142,247,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(79,142,247,0.025) 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
+        <div style={{ position: 'absolute', top: '15%', left: '10%', width: 400, height: 400, borderRadius: '50%', background: `radial-gradient(circle, ${cfg.glow.replace('0.3','0.1')} 0%, transparent 70%)` }} />
+        <div style={{ position: 'absolute', bottom: '15%', right: '10%', width: 300, height: 300, borderRadius: '50%', background: `radial-gradient(circle, ${cfg.glow.replace('0.3','0.07')} 0%, transparent 70%)` }} />
+        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(59,130,246,0.1) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
       </div>
 
       <div style={{ width: '100%', maxWidth: 420, position: 'relative', zIndex: 1 }}>
@@ -129,36 +129,36 @@ export default function LoginPage() {
           @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
           @keyframes spin   { to { transform: rotate(360deg); } }
           .l-card { animation: fadeUp 0.4s ease; }
-          .login-input:focus { border-color: ${cfg.color} !important; background: ${cfg.glow.replace('0.3','0.06')} !important; box-shadow: 0 0 0 3px ${cfg.glow.replace('0.3','0.14')} !important; }
-          .login-input:hover:not(:focus) { border-color: rgba(99,130,190,0.3) !important; }
+          .login-input:focus { border-color: ${cfg.color} !important; background: white !important; box-shadow: 0 0 0 3px ${cfg.glow.replace('0.3','0.12')} !important; }
+          .login-input:hover:not(:focus) { border-color: #d0d7e8 !important; }
         `}</style>
 
         {/* Back link */}
-        <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#4a5d80', textDecoration: 'none', fontSize: 13, marginBottom: 24, transition: 'color 0.15s' }}
+        <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#94a3b8', textDecoration: 'none', fontSize: 13, marginBottom: 24, transition: 'color 0.15s' }}
           onMouseEnter={e => e.currentTarget.style.color = cfg.color}
-          onMouseLeave={e => e.currentTarget.style.color = '#4a5d80'}>
+          onMouseLeave={e => e.currentTarget.style.color = '#94a3b8'}>
           <ArrowLeft size={14} /> Back to portal select
         </Link>
 
         {/* Card */}
-        <div className="l-card" style={{ background: 'linear-gradient(135deg, rgba(13,21,38,0.95) 0%, rgba(7,13,26,0.98) 100%)', border: `1px solid ${cfg.border}`, borderRadius: 22, padding: 36, boxShadow: `0 24px 80px rgba(0,0,0,0.6), 0 0 60px ${cfg.glow.replace('0.3','0.1')}` }}>
+        <div className="l-card" style={{ background: 'white', border: `1px solid ${cfg.border}`, borderRadius: 22, padding: 36, boxShadow: `0 8px 40px rgba(15,23,42,0.1), 0 2px 8px rgba(15,23,42,0.06)` }}>
 
           {/* Header */}
           <div style={{ textAlign: 'center', marginBottom: 28 }}>
             <div style={{ width: 60, height: 60, borderRadius: 16, margin: '0 auto 16px', background: cfg.grad, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 8px 28px ${cfg.glow}, inset 0 1px 0 rgba(255,255,255,0.18)` }}>
               <PortalIcon size={28} color="white" strokeWidth={1.75} />
             </div>
-            <h1 style={{ fontSize: 22, fontWeight: 800, color: '#f0f4ff', margin: '0 0 6px', letterSpacing: -0.6 }}>
+            <h1 style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', margin: '0 0 6px', letterSpacing: -0.6 }}>
               {isRegister ? 'Create Account' : `${cfg.title} Portal`}
             </h1>
-            <p style={{ color: '#3a4f70', fontSize: 13, margin: 0, lineHeight: 1.5 }}>{cfg.subtitle}</p>
+            <p style={{ color: '#94a3b8', fontSize: 13, margin: 0, lineHeight: 1.5 }}>{cfg.subtitle}</p>
           </div>
 
           {/* Demo pill */}
-          <div style={{ padding: '10px 14px', background: cfg.glow.replace('0.3','0.08'), border: `1px solid ${cfg.border}`, borderRadius: 12, marginBottom: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ padding: '10px 14px', background: cfg.glow.replace('0.3','0.06'), border: `1px solid ${cfg.border}`, borderRadius: 12, marginBottom: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
               <div style={{ fontSize: 10, color: cfg.color, fontWeight: 700, letterSpacing: 0.6, marginBottom: 3 }}>DEMO CREDENTIALS</div>
-              <div style={{ fontSize: 12, color: '#8fa4c8', fontFamily: 'monospace' }}>{cfg.demoEmail} / {cfg.demoPass}</div>
+              <div style={{ fontSize: 12, color: '#475569', fontFamily: 'monospace' }}>{cfg.demoEmail} / {cfg.demoPass}</div>
             </div>
             <button onClick={fillDemo}
               style={{ padding: '5px 12px', borderRadius: 8, border: `1px solid ${cfg.border}`, background: cfg.glow.replace('0.3','0.12'), color: cfg.color, fontSize: 11, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', gap: 4, transition: 'all 0.15s' }}
@@ -220,7 +220,7 @@ export default function LoginPage() {
 
           {cfg.canRegister && (
             <div style={{ textAlign: 'center', marginTop: 20 }}>
-              <span style={{ fontSize: 13, color: '#4a5d80' }}>
+              <span style={{ fontSize: 13, color: '#94a3b8' }}>
                 {isRegister ? 'Already registered? ' : "Don't have an account? "}
               </span>
               <button onClick={() => setIsRegister(r => !r)}

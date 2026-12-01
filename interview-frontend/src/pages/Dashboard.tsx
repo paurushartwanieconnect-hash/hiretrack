@@ -84,9 +84,9 @@ export default function Dashboard() {
                     <Cell key={entry.name} fill={STATUS_COLORS[entry.name] ?? '#64748b'} />
                   ))}
                 </Pie>
-                <Tooltip contentStyle={{ background: '#0d1526', border: '1px solid rgba(99,130,190,0.2)', borderRadius: 10, color: '#f0f4ff', boxShadow: '0 8px 32px rgba(0,0,0,0.5)' }} />
+                <Tooltip contentStyle={{ background: 'white', border: '1px solid #e4e8f0', borderRadius: 10, color: '#0f172a', boxShadow: '0 4px 20px rgba(15,23,42,0.1)' }} />
                 <Legend iconType="circle" iconSize={8}
-                  formatter={(val) => <span style={{ color: '#8fa4c8', fontSize: 12 }}>{val}</span>}
+                  formatter={(val) => <span style={{ color: '#94a3b8', fontSize: 12 }}>{val}</span>}
                 />
               </PieChart>
             </ResponsiveContainer>
@@ -109,9 +109,9 @@ export default function Dashboard() {
                     <stop offset="100%" stopColor="#6366f1" />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="name" tick={{ fill: '#4a5d80', fontSize: 12 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: '#4a5d80', fontSize: 12 }} axisLine={false} tickLine={false} />
-                <Tooltip contentStyle={{ background: '#0d1526', border: '1px solid rgba(99,130,190,0.2)', borderRadius: 10, color: '#f0f4ff', boxShadow: '0 8px 32px rgba(0,0,0,0.5)' }} cursor={{ fill: 'rgba(79,142,247,0.06)' }} />
+                <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 12 }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={{ background: 'white', border: '1px solid #e4e8f0', borderRadius: 10, color: '#0f172a', boxShadow: '0 4px 20px rgba(15,23,42,0.1)' }} cursor={{ fill: 'rgba(59,130,246,0.05)' }} />
                 <Bar dataKey="value" fill="url(#barGrad)" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
