@@ -42,7 +42,7 @@ jobs:
       - name: Build
         working-directory: hiretrack
         env:
-          VITE_API_URL: ${{ secrets.VITE_API_URL }}
+          VITE_API_URL: https://hiretrack-api.onrender.com/api
         run: npm run build
 
       - name: Setup Pages
