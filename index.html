@@ -2,13 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/hiretrack/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HireTrack - Interview Management System</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/hiretrack/assets/index-CQJOa15l.js"></script>
+    <script>
+      // Restore path encoded by 404.html
+      (function() {
+        var p = window.location.search.slice(1);
+        if (p && p.indexOf('p=') === 0) {
+          var decoded = decodeURIComponent(p.slice(2));
+          var qIdx = decoded.indexOf('&q=');
+          var path  = qIdx >= 0 ? decoded.slice(0, qIdx) : decoded;
+          var query = qIdx >= 0 ? '?' + decoded.slice(qIdx + 3) : '';
+          window.history.replaceState(null, null, '/hiretrack/' + path + query);
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/hiretrack/assets/index-DC3nFFxS.js"></script>
     <link rel="stylesheet" crossorigin href="/hiretrack/assets/index-D1vFJZAw.css">
   </head>
   <body>

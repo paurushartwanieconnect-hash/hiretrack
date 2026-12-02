@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>HireTrack</title>
+    <script>
+      // GitHub Pages SPA redirect trick
+      // Encode the full path into the query string, then index.html reads it back
+      var l = window.location;
+      l.replace(
+        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+        l.pathname.split('/').slice(0, 1 + 1).join('/') + '/?p=' +
+        encodeURIComponent(l.pathname.slice(1) + (l.search ? '&q=' + l.search.slice(1) : '') + l.hash)
+      );
+    </script>
+  </head>
+  <body></body>
+</html>
